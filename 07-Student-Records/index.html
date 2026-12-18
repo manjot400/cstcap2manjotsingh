@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Student Record Management System</title>
+    
+</head>
+<body>
+    <h1>University Student Record Management System</h1>
+    <p>Open the browser console to see the results of each array method.</p>
+    <pre id="result"></pre>
+<script>
+const students = [
+    { id: 1, name: "Aman", marks: 78, attendance: 90 },
+    { id: 2, name: "Simran", marks: 55, attendance: 82 },
+    { id: 3, name: "Manjot", marks: 89, attendance: 95 },
+    { id: 4, name: "Harpreet", marks: 67, attendance: 88 },
+    { id: 5, name: "Karan", marks: 48, attendance: 76 }
+];
+const student = students.find(s => s.id === 3);
+console.log("Student with ID 3:", student);
+
+const names = students.map(s => s.name);
+console.log("Names:", names);
+
+const passed = students.filter(s => s.marks >= 60);
+console.log("Students with 60 or more:", passed);
+
+students.forEach(s => console.log(s.name + ": " + s.marks));
+
+const total = students.reduce((sum, s) => sum + s.marks, 0);
+const average = students.reduce((sum, s) => sum + s.marks, 0) / students.length;
+console.log("Total marks:", total);
+console.log("Average marks:", average);
+
+document.getElementById("result").textContent =
+    "ID 3: " + JSON.stringify(student) +
+    "\nNames: " + names.join(", ") +
+    "\nMarks >= 60: " + passed.map(s => s.name).join(", ") +
+    "\nTotal: " + total + "\nAverage: " + average;
+</script>
+</body>
+</html>

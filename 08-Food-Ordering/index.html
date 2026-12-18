@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Ordering and Billing System</title>
+    
+</head>
+<body>
+    <h1>Online Food Ordering and Billing System</h1>
+    <h2>Food Menu</h2>
+    <ul id="menu"></ul>
+    <button onclick="orderFood()">Place Order</button>
+    <pre id="result"></pre>
+<script>
+const food = [
+    { id: 1, name: "Pizza", price: 250, available: true },
+    { id: 2, name: "Burger", price: 120, available: true },
+    { id: 3, name: "Pasta", price: 180, available: true },
+    { id: 4, name: "Sandwich", price: 100, available: false },
+    { id: 5, name: "Noodles", price: 150, available: true }
+]; // Array of objects
+
+const availableNames = food.filter(item => item.available).map(item => item.name);
+console.log("Available food names:", availableNames);
+
+const lowPrice = food.filter(item => item.price < 200);
+console.log("Items below ₹200:", lowPrice);
+
+food.forEach(item => {
+    if (item.available) {
+        console.log(item.name + ": ₹" + item.price);
+    }
+    const li = document.createElement("li");
+    li.textContent = item.id + ". " + item.name + " - ₹" + item.price +
+        (item.available ? "" : " (Unavailable)");
+    document.getElementById("menu").appendChild(li);
+});
+const menuTotal = food.reduce((sum, item) => sum + item.price, 0);
+console.log("Total menu value:", menuTotal);
+
+function orderFood() {
+    let customerName = prompt("Enter your name:"); // String
+    if (customerName === null || customerName.trim() === "") return;
+    let itemId = Number(prompt("Enter the food item ID:")); // Number
+    let selected = food.find(item => item.id === itemId); // Object or undefined
+    console.log("Selected item:", selected);
+    if (!selected || !selected.available) {
+        alert("Item not available.");
+        return;
+    }
+    let quantity = Number(prompt("Enter quantity:"));
+    if (!Number.isInteger(quantity) || quantity <= 0) {
+        alert("Enter a positive whole-number quantity.");
+        return;
+    }
+    let registered = confirm("Are you a registered member?"); // Boolean
+    let coupon = null; // Null
+    let orderId; // Undefined
+
+    let total = selected.price * quantity;
+    let discount = total >= 500
+        ? (registered && total >= 500 ? total * 0.15 : total * 0.05)
+        : 0;
+    let final = total;
+    final -= discount;
+
+    let summary = "Customer: " + customerName +
+        "\nFood: " + selected.name +
+        "\nQuantity: " + quantity +
+        "\nTotal: ₹" + total.toFixed(2) +
+        "\nDiscount: ₹" + discount.toFixed(2) +
+        "\nFinal amount: ₹" + final.toFixed(2);
+    alert(summary);
+    document.getElementById("result").textContent = summary;
+}
+</script>
+</body>
+</html>

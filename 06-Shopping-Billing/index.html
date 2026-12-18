@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Store Billing System</title>
+    
+</head>
+<body>
+    <h1>Shopping Store Billing System</h1>
+    <button onclick="calculateBill()">Calculate Bill</button>
+    <pre id="result"></pre>
+<script>
+function calculateBill() {
+    let customerName = prompt("Enter customer name:"); // String
+    if (customerName === null || customerName.trim() === "") return;
+    let input = prompt("Enter purchase amount:");
+    if (input === null || input.trim() === "") return;
+    let purchaseAmount = Number(input); // Number
+    if (!Number.isFinite(purchaseAmount) || purchaseAmount < 0) {
+        alert("Enter a valid purchase amount.");
+        return;
+    }
+    let premium = confirm("Are you a premium member?"); // Boolean
+    let coupon = null; // Null
+    let invoiceNumber; // Undefined
+    let customer = { name: customerName, premium: premium }; // Object
+    let purchases = [purchaseAmount]; // Array
+
+    let discount = purchaseAmount >= 2000
+        ? (premium && purchaseAmount >= 2000 ? purchaseAmount * 0.20 : purchaseAmount * 0.10)
+        : 0;
+    let finalAmount = purchaseAmount;
+    finalAmount -= discount;
+
+    let summary = "Customer: " + customer.name +
+        "\nPurchase: ₹" + purchases[0].toFixed(2) +
+        "\nMembership: " + (premium ? "Premium" : "Regular") +
+        "\nDiscount: ₹" + discount.toFixed(2) +
+        "\nFinal amount: ₹" + finalAmount.toFixed(2);
+    alert(summary);
+    document.getElementById("result").textContent = summary;
+}
+</script>
+</body>
+</html>

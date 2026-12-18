@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manjot Singh | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <strong>Manjot Singh</strong>
+        <nav><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">My Work</a><a href="#contact">Contact</a></nav>
+    </header>
+    <section id="home" class="hero"><h1>Hi, I am Manjot Singh</h1><p>Aspiring developer and technology student</p><a class="button" href="#work">Explore My Work</a></section>
+    <main>
+        <section id="about"><h2>About Me</h2><p>I am a student interested in programming, web development and AI. My goal is to build useful technology and improve my development skills.</p></section>
+        <section id="services"><h2>Services</h2><div class="cards"><article class="card"><h3>Web Development</h3><p>Responsive websites using HTML, CSS and JavaScript.</p></article><article class="card"><h3>Graphic Designing</h3><p>Simple graphics for web projects.</p></article><article class="card"><h3>UI/UX Designing</h3><p>Clear and easy-to-use interfaces.</p></article></div></section>
+        <section id="work"><h2>My Work</h2><div class="cards">
+            <article class="card project"><img src="images/website.png" alt="Website mockup"><h3>College Website</h3><p>A sample campus information website.</p></article>
+            <article class="card project"><img src="images/dashboard.png" alt="Dashboard mockup"><h3>Student Dashboard</h3><p>A sample grade and marks calculator.</p></article>
+            <article class="card project"><img src="images/shop.png" alt="Shopping mockup"><h3>Shopping Page</h3><p>A responsive product display concept.</p></article>
+        </div></section>
+        <section><h2>Testimonials (sample feedback)</h2><div class="cards"><article class="card"><p>“The website was clean and easy to use.”</p><strong>— Imaginary Client A</strong></article><article class="card"><p>“The layout worked well on smaller screens.”</p><strong>— Imaginary Client B</strong></article></div></section>
+        <section id="contact"><h2>Contact Me</h2><form onsubmit="event.preventDefault(); alert('Demo message received');">
+            <label>Name<input type="text" required></label><label>Email<input type="email" required></label><label>Subject<input type="text" required></label><label>Message<textarea required rows="4"></textarea></label><button class="button" type="submit">Send Message</button>
+        </form></section>
+    </main>
+    <footer>© 2026 Manjot Singh | <a href="https://github.com/">GitHub</a> | <a href="https://www.linkedin.com/">LinkedIn</a></footer>
+
+</body>
+</html>

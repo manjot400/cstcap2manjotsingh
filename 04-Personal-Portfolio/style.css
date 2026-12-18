@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #253447; background: #f7f8fa; line-height: 1.6; }
+header { background: #162e46; color: white; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; align-items: center; padding: 18px 5%; }
+nav { display: flex; flex-wrap: wrap; gap: 18px; }
+nav a, footer a { color: white; text-decoration: none; }
+nav a:hover { color: #91d9ff; }
+.hero { background: #dceaf4; padding: 55px 20px; text-align: center; }
+h1 { font-family: Georgia, serif; font-size: 36px; margin: 0; }
+main { max-width: 1050px; margin: auto; padding: 20px; }
+section { margin-bottom: 25px; padding: 15px 0; }
+.cards { display: flex; flex-wrap: wrap; gap: 20px; }
+.card { flex: 1; min-width: 220px; background: white; border: 1px solid #d4dce4; padding: 18px; border-radius: 6px; }
+.project:hover { background: #eef6ff; transform: translateY(-3px); }
+.project img { width: 100%; border-radius: 4px; }
+form { max-width: 600px; }
+label { display: block; margin-bottom: 12px; }
+input, textarea { display: block; width: 100%; padding: 10px; border: 1px solid #aebdcb; border-radius: 4px; }
+.button { display: inline-block; background: #245b8b; color: white; text-decoration: none; padding: 10px 18px; border: none; border-radius: 4px; cursor: pointer; }
+.button:hover { background: #163652; }
+footer { background: #162e46; color: white; text-align: center; padding: 20px; }
